@@ -673,9 +673,14 @@ public partial class GameHandler : MultiMeshInstance3D {
 		} else {
 			check_hitreg();
 		}
-
+		
+		if (check_death()) {
+			stop();
+			return;
+		}
+		
 		load_notes();
-		check_death();
+		
 
 		hud.Call("update_info_right", hits, misses);
 		hud.Call("update_info_bottom", health);
