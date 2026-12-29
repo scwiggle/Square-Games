@@ -20,9 +20,9 @@ public partial class GameHandler : MultiMeshInstance3D {
 	private readonly AudioStreamWav default_hit_sound = (AudioStreamWav)GD.Load("res://assets/audio/hitsound.wav");
 	private readonly AudioStreamMP3 default_miss_sound = (AudioStreamMP3)GD.Load("res://assets/audio/misssound.mp3");
 
-    [GlobalClass]
+	[GlobalClass]
 	public partial class Note : RefCounted {
-        public Note() { }
+		public Note() { }
 		public Vector2 pos;
 		public Color color;
 		public float time;
