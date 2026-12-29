@@ -75,12 +75,12 @@ func start_lobby(from: float = 0) -> void:
 
 	var game_handler: GameHandler = GameHandler.new()
 
-	game_handler.note_hit.connect(func(note: Note) -> void:
-		local_note_hit_data[note.note_id] = true
+	game_handler.note_hit.connect(func(note: int) -> void:
+		local_note_hit_data[note] = true
 	)
 
-	game_handler.note_missed.connect(func(note: Note) -> void:
-		local_note_hit_data[note.note_id] = false
+	game_handler.note_missed.connect(func(note: int) -> void:
+		local_note_hit_data[note] = false
 	)
 
 	lobby_start = Time.get_ticks_msec()
