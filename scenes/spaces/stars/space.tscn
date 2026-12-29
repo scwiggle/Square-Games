@@ -6,6 +6,7 @@ sky_horizon_color = Color(0, 0, 0, 1)
 ground_bottom_color = Color(0.06433167, 0.051700003, 0.11, 1)
 ground_horizon_color = Color(0, 0, 0, 1)
 ground_curve = 0.25
+use_debanding = false
 
 [sub_resource type="Sky" id="Sky_85154"]
 sky_material = SubResource("ProceduralSkyMaterial_ykryw")
