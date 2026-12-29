@@ -8,7 +8,8 @@ var cursor: Cursor
 
 const PACKED_NOTE_SPARKS: PackedScene = preload("res://scenes/prefabs/vfx/note_sparks.tscn")
 
-func _on_note_hit(note: Note) -> void:
+func _on_note_hit(note_id: int, _note_position: Vector2, _note_arrival_time: float, _note_color: Color) -> void:
+	print("fuck")
 	var note_sparks: Node3D = PACKED_NOTE_SPARKS.instantiate()
 	var particles: GPUParticles3D = note_sparks.get_node(^"Particles")
 	particles.process_material = particles.process_material.duplicate(true)
@@ -16,7 +17,7 @@ func _on_note_hit(note: Note) -> void:
 	var process_mat: ParticleProcessMaterial = particles.process_material
 	# process_mat.initial_velocity_max = vfx_helper.cursor_velocity.length() * vfx_helper.VELOCITY_MULTIPLIER
 	# process_mat.initial_velocity_min = process_mat.initial_velocity_max
-	process_mat.color = note.color
+	process_mat.color = game_handler.notes[note_id].color
 
 	add_child(note_sparks)
 

@@ -20,7 +20,9 @@ public partial class GameHandler : MultiMeshInstance3D {
 	private readonly AudioStreamWav default_hit_sound = (AudioStreamWav)GD.Load("res://assets/audio/hitsound.wav");
 	private readonly AudioStreamMP3 default_miss_sound = (AudioStreamMP3)GD.Load("res://assets/audio/misssound.mp3");
 
-	private class Note {
+    [GlobalClass]
+	public partial class Note : RefCounted {
+        public Note() { }
 		public Vector2 pos;
 		public Color color;
 		public float time;
@@ -88,7 +90,7 @@ public partial class GameHandler : MultiMeshInstance3D {
 	private RefCounted map;
 	private NoteData[] map_data;
 
-	private Note[] notes;
+	public Note[] notes;
 	private int notes_tail;
 	private int notes_head;
 
@@ -165,10 +167,10 @@ public partial class GameHandler : MultiMeshInstance3D {
 	public delegate void endedEventHandler();
 
 	[Signal]
-	public delegate void note_hitEventHandler(int note_id, Vector2 note_position, float note_arrival_time);
+	public delegate void note_hitEventHandler(int note_id, Vector2 note_position, float note_arrival_time, Color note_color);
 
 	[Signal]
-	public delegate void note_missedEventHandler(int note_id, Vector2 note_position, float note_arrival_time);
+	public delegate void note_missedEventHandler(int note_id, Vector2 note_position, float note_arrival_time, Color note_color);
 
 	public void initialize(RefCounted map, bool is_replay = false, byte[] replay_note_hit_data = null, Vector3[] replay_cursor_pos_data = null, bool end_replay_on_end_of_data = false) {
 		this.map = map;
@@ -348,11 +350,11 @@ public partial class GameHandler : MultiMeshInstance3D {
 		audio_manager.Call("set_playback_speed", speed_multiplier);
 
 		if (record_replays && !autoplay && !is_replay) {
-			note_hit += (int note_id, Vector2 note_position, float note_t) => {
+			note_hit += (int note_id, Vector2 note_position, float note_t, Color note_color) => {
 				recorded_replay_note_hit_data.Add(1);
 			};
 
-			note_missed += (int note_id, Vector2 note_position, float note_t) => {
+			note_missed += (int note_id, Vector2 note_position, float note_t, Color note_color) => {
 				recorded_replay_note_hit_data.Add(1);
 			};
 
@@ -521,7 +523,7 @@ public partial class GameHandler : MultiMeshInstance3D {
 
 						note_rendering_stack[note.multimesh_index] = replacement_note;
 
-						// EmitSignal(SignalName.note_hit, note.chart_index, note.pos, note.time);
+						EmitSignal(SignalName.note_hit, note.chart_index, note.pos, note.time, note.color);
 					}
 				}
 			} else {
@@ -572,7 +574,7 @@ public partial class GameHandler : MultiMeshInstance3D {
 
 					note_rendering_stack[note.multimesh_index] = replacement_note;
 
-					EmitSignal(SignalName.note_missed, note.chart_index, note.pos, note.time);
+					EmitSignal(SignalName.note_missed, note.chart_index, note.pos, note.time, note.color);
 				} else {
 					hits += 1;
 					health += 0.5f;
@@ -592,7 +594,7 @@ public partial class GameHandler : MultiMeshInstance3D {
 
 					note_rendering_stack[note.multimesh_index] = replacement_note;
 
-					EmitSignal(SignalName.note_hit, note.chart_index, note.pos, note.time);
+					EmitSignal(SignalName.note_hit, note.chart_index, note.pos, note.time, note.color);
 				}
 			} else {
 				break;

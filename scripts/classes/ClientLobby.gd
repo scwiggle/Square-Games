@@ -45,7 +45,7 @@ func spectate_user(user_id: int) -> void:
 	SSCS.game_handler = game_handler
 
 	$"/root/Game".add_child(game_handler)
-	
+
 	game_handler.initialize(selected_map, true, user_data[user_id].note_hit_data, user_data[user_id].cursor_replication_data, false)
 
 	cursor = game_handler.cursor
@@ -156,7 +156,7 @@ func _init(lobby_id: int = 0) -> void:
 
 				SSCS.modifiers = lobby_modifiers
 				var game_handler: GameHandler = GameHandler.new()
-				
+
 
 				game_handler.note_hit.connect(func(note: Note) -> void:
 					local_note_hit_data[note.note_id] = true
