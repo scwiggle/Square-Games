@@ -1,9 +1,258 @@
-[gd_scene format=3 uid="uid://s8wynpl8fttl"]
+[gd_scene load_steps=22 format=3 uid="uid://s8wynpl8fttl"]
+
+[ext_resource type="Texture2D" uid="uid://djbm621ei0acc" path="res://assets/textures/GothicCorner.svg" id="1_aco2b"]
+[ext_resource type="Texture2D" uid="uid://cocpgtns8o462" path="res://assets/icons/user.svg" id="2_r20ms"]
+[ext_resource type="Texture2D" uid="uid://dku01edte1v1u" path="res://assets/icons/exit.svg" id="3_7p6fp"]
+[ext_resource type="Texture2D" uid="uid://8yy2gj46vb7q" path="res://assets/icons/files.svg" id="3_drk6g"]
+[ext_resource type="Texture2D" uid="uid://cqxnimwjun42c" path="res://assets/icons/globe.svg" id="4_75442"]
+[ext_resource type="Texture2D" uid="uid://cbbnv7s83jcyd" path="res://assets/icons/gear.svg" id="5_f5jhy"]
+
+[sub_resource type="Environment" id="Environment_aco2b"]
+background_mode = 1
+background_color = Color(0.24, 0.12239999, 0.17139998, 1)
+
+[sub_resource type="Curve" id="Curve_aco2b"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_r20ms"]
+curve = SubResource("Curve_aco2b")
+
+[sub_resource type="Curve" id="Curve_r20ms"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.5), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_7p6fp"]
+curve = SubResource("Curve_r20ms")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7p6fp"]
+emission_shape = 3
+emission_box_extents = Vector3(6, 4, 12)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_7p6fp")
+color = Color(0.63529414, 0.29411766, 0.43529412, 0.047058824)
+alpha_curve = SubResource("CurveTexture_r20ms")
+
+[sub_resource type="Gradient" id="Gradient_1yhs3"]
+interpolation_mode = 1
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rxmkb"]
+gradient = SubResource("Gradient_1yhs3")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_drk6g"]
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rxmkb")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_75442"]
+material = SubResource("StandardMaterial3D_drk6g")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r20ms"]
+texture = ExtResource("1_aco2b")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mcg6t"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drk6g"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7p6fp"]
+texture = ExtResource("1_aco2b")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aco2b"]
+bg_color = Color(0, 0, 0, 0.49803922)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [node name="Entrypoint" type="Control"]
+clip_contents = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="WorldBackground" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Viewport" type="SubViewport" parent="WorldBackground"]
+gui_disable_input = true
+size = Vector2i(1280, 720)
+
+[node name="World" type="Node3D" parent="WorldBackground/Viewport"]
+
+[node name="Camera" type="Camera3D" parent="WorldBackground/Viewport/World"]
+
+[node name="Environment" type="WorldEnvironment" parent="WorldBackground/Viewport/World"]
+environment = SubResource("Environment_aco2b")
+
+[node name="Particles" type="GPUParticles3D" parent="WorldBackground/Viewport/World"]
+amount = 85
+lifetime = 4.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_7p6fp")
+draw_pass_1 = SubResource("QuadMesh_75442")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="NavBar" type="Control" parent="HBox"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_stretch_ratio = 0.0
+
+[node name="VBox" type="VBoxContainer" parent="HBox/NavBar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 32.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="GothicCornerTop" type="Panel" parent="HBox/NavBar/VBox"]
+self_modulate = Color(0, 0, 0, 0.49803922)
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxTexture_r20ms")
+
+[node name="Panel" type="Panel" parent="HBox/NavBar/VBox"]
+self_modulate = Color(0, 0, 0, 0.49803922)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_mcg6t")
+metadata/_edit_use_anchors_ = true
+
+[node name="Margin" type="MarginContainer" parent="HBox/NavBar/VBox/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Account" type="Button" parent="HBox/NavBar/VBox/Panel/Margin"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+icon = ExtResource("2_r20ms")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Tabs" type="VBoxContainer" parent="HBox/NavBar/VBox/Panel/Margin"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Maps" type="Button" parent="HBox/NavBar/VBox/Panel/Margin/Tabs"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+icon = ExtResource("3_drk6g")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Online" type="Button" parent="HBox/NavBar/VBox/Panel/Margin/Tabs"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+icon = ExtResource("4_75442")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Settings" type="Button" parent="HBox/NavBar/VBox/Panel/Margin/Tabs"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+icon = ExtResource("5_f5jhy")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Exit" type="Button" parent="HBox/NavBar/VBox/Panel/Margin"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+icon = ExtResource("3_7p6fp")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="TabIndicator" type="Panel" parent="HBox/NavBar/VBox/Panel/Margin"]
+custom_minimum_size = Vector2(2, 46)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_drk6g")
+
+[node name="GothicCornerBottom" type="Panel" parent="HBox/NavBar/VBox"]
+self_modulate = Color(0, 0, 0, 0.49803922)
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1, -1)
+theme_override_styles/panel = SubResource("StyleBoxTexture_7p6fp")
+
+[node name="MapList" type="MarginContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Panel" type="Panel" parent="HBox/MapList"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aco2b")
