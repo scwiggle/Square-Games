@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dgn2mg62llrpw"
-path="res://.godot/imported/jetbrains-mono-regular.ttf-d6b029c18ec5d094822f584151b4e827.fontdata"
+uid="uid://dyqp645lkclyw"
+path="res://.godot/imported/monospace.ttf-6b5c707413634e1588a1e8e6fefe603c.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/jetbrains-mono-regular.ttf"
-dest_files=["res://.godot/imported/jetbrains-mono-regular.ttf-d6b029c18ec5d094822f584151b4e827.fontdata"]
+source_file="res://assets/fonts/monospace.ttf"
+dest_files=["res://.godot/imported/monospace.ttf-6b5c707413634e1588a1e8e6fefe603c.fontdata"]
 
 [params]
 
