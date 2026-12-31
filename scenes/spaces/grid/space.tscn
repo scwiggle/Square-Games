@@ -131,8 +131,6 @@ mesh = SubResource("PlaneMesh_yxxcb")
 
 [node name="Animations" type="AnimationPlayer" parent="."]
 root_node = NodePath("../Floor")
-libraries = {
-&"": SubResource("AnimationLibrary_wdy38")
-}
+libraries/ = SubResource("AnimationLibrary_wdy38")
 autoplay = "scroll"
 speed_scale = 2.0
