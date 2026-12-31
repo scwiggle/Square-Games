@@ -1,15 +1,84 @@
-[gd_scene load_steps=22 format=3 uid="uid://s8wynpl8fttl"]
+[gd_scene load_steps=35 format=3 uid="uid://s8wynpl8fttl"]
 
+[ext_resource type="Shader" uid="uid://bpl6eo4lyst36" path="res://scenes/ui/entrypoint.gdshader" id="1_75442"]
 [ext_resource type="Texture2D" uid="uid://djbm621ei0acc" path="res://assets/textures/GothicCorner.svg" id="1_aco2b"]
 [ext_resource type="Texture2D" uid="uid://cocpgtns8o462" path="res://assets/icons/user.svg" id="2_r20ms"]
 [ext_resource type="Texture2D" uid="uid://dku01edte1v1u" path="res://assets/icons/exit.svg" id="3_7p6fp"]
 [ext_resource type="Texture2D" uid="uid://8yy2gj46vb7q" path="res://assets/icons/files.svg" id="3_drk6g"]
 [ext_resource type="Texture2D" uid="uid://cqxnimwjun42c" path="res://assets/icons/globe.svg" id="4_75442"]
 [ext_resource type="Texture2D" uid="uid://cbbnv7s83jcyd" path="res://assets/icons/gear.svg" id="5_f5jhy"]
+[ext_resource type="FontFile" uid="uid://bl6ntkyrnkk6b" path="res://assets/fonts/generic-bold.ttf" id="8_f5jhy"]
+[ext_resource type="Script" uid="uid://b12t26vd8u3s0" path="res://scripts/ui/tab_switcher.gd" id="9_5681o"]
 
-[sub_resource type="Environment" id="Environment_aco2b"]
-background_mode = 1
-background_color = Color(0.24, 0.12239999, 0.17139998, 1)
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_f5jhy"]
+noise_type = 3
+frequency = 0.005
+fractal_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5681o"]
+noise = SubResource("FastNoiseLite_f5jhy")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bxvnd"]
+shader = ExtResource("1_75442")
+shader_parameter/flowMap = SubResource("NoiseTexture2D_5681o")
+shader_parameter/strength = 0.1
+shader_parameter/speed = 0.0
+shader_parameter/frames = 1
+
+[sub_resource type="Curve" id="Curve_drk6g"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_75442"]
+curve = SubResource("Curve_drk6g")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_drk6g"]
+emission_shape_offset = Vector3(0, 0, -12)
+emission_shape_scale = Vector3(12, 12, 12)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 0, 1)
+spread = 0.0
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 0, 0)
+scale_min = 12.0
+scale_max = 24.0
+color = Color(0.62666667, 0.6, 1, 0.33333334)
+alpha_curve = SubResource("CurveTexture_75442")
+hue_variation_min = -0.050000023
+hue_variation_max = 0.049999975
+
+[sub_resource type="Gradient" id="Gradient_75442"]
+offsets = PackedFloat32Array(0.5555556, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+metadata/_snap_count = 9
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_f5jhy"]
+gradient = SubResource("Gradient_75442")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5681o"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_f5jhy")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+distance_fade_mode = 1
+distance_fade_max_distance = 6.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_bxvnd"]
+material = SubResource("StandardMaterial3D_5681o")
 
 [sub_resource type="Curve" id="Curve_aco2b"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -26,16 +95,17 @@ point_count = 3
 curve = SubResource("Curve_r20ms")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7p6fp"]
+emission_shape_offset = Vector3(0, 0, -12)
 emission_shape = 3
-emission_box_extents = Vector3(6, 4, 12)
-spread = 180.0
-initial_velocity_min = 1.0
-initial_velocity_max = 1.0
+emission_box_extents = Vector3(12, 12, 12)
+direction = Vector3(0, 0, 1)
+spread = 0.0
+initial_velocity_min = 4.0
+initial_velocity_max = 4.0
 gravity = Vector3(0, 0, 0)
-scale_min = 0.5
-scale_max = 0.5
+scale_min = 0.049999997
+scale_max = 0.049999997
 scale_curve = SubResource("CurveTexture_7p6fp")
-color = Color(0.63529414, 0.29411766, 0.43529412, 0.047058824)
 alpha_curve = SubResource("CurveTexture_r20ms")
 
 [sub_resource type="Gradient" id="Gradient_1yhs3"]
@@ -83,11 +153,15 @@ corner_radius_bottom_left = 2
 texture = ExtResource("1_aco2b")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aco2b"]
-bg_color = Color(0, 0, 0, 0.49803922)
+bg_color = Color(0, 0, 0, 0.6666667)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_5681o"]
+font = ExtResource("8_f5jhy")
+font_size = 24
 
 [node name="Entrypoint" type="Control"]
 clip_contents = true
@@ -98,7 +172,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="WorldBackground" type="SubViewportContainer" parent="."]
+[node name="Background" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -106,20 +180,74 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Viewport" type="SubViewport" parent="WorldBackground"]
+[node name="SolidColor" type="ColorRect" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08799999, 0.063999996, 0.16, 1)
+
+[node name="World" type="SubViewportContainer" parent="Background"]
+material = SubResource("ShaderMaterial_bxvnd")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1240.0
+offset_bottom = 680.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Viewport" type="SubViewport" parent="Background/World"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+use_hdr_2d = true
 gui_disable_input = true
 size = Vector2i(1280, 720)
+render_target_update_mode = 4
 
-[node name="World" type="Node3D" parent="WorldBackground/Viewport"]
+[node name="World" type="Node3D" parent="Background/World/Viewport"]
 
-[node name="Camera" type="Camera3D" parent="WorldBackground/Viewport/World"]
+[node name="Camera" type="Camera3D" parent="Background/World/Viewport/World"]
 
-[node name="Environment" type="WorldEnvironment" parent="WorldBackground/Viewport/World"]
-environment = SubResource("Environment_aco2b")
-
-[node name="Particles" type="GPUParticles3D" parent="WorldBackground/Viewport/World"]
-amount = 85
+[node name="Fog" type="GPUParticles3D" parent="Background/World/Viewport/World"]
+amount = 64
 lifetime = 4.0
+preprocess = 4.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_drk6g")
+draw_pass_1 = SubResource("QuadMesh_bxvnd")
+
+[node name="Stars" type="SubViewportContainer" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1240.0
+offset_bottom = 680.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Viewport" type="SubViewport" parent="Background/Stars"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+use_hdr_2d = true
+gui_disable_input = true
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="Background/Stars/Viewport"]
+
+[node name="Camera" type="Camera3D" parent="Background/Stars/Viewport/World"]
+
+[node name="Particles" type="GPUParticles3D" parent="Background/Stars/Viewport/World"]
+amount = 512
+lifetime = 4.0
+preprocess = 4.0
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_7p6fp")
 draw_pass_1 = SubResource("QuadMesh_75442")
@@ -151,7 +279,7 @@ grow_vertical = 2
 theme_override_constants/separation = 0
 
 [node name="GothicCornerTop" type="Panel" parent="HBox/NavBar/VBox"]
-self_modulate = Color(0, 0, 0, 0.49803922)
+self_modulate = Color(0, 0, 0, 0.6666667)
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -159,7 +287,7 @@ offset_transform_enabled = true
 theme_override_styles/panel = SubResource("StyleBoxTexture_r20ms")
 
 [node name="Panel" type="Panel" parent="HBox/NavBar/VBox"]
-self_modulate = Color(0, 0, 0, 0.49803922)
+self_modulate = Color(0, 0, 0, 0.6666667)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_mcg6t")
@@ -180,6 +308,7 @@ custom_minimum_size = Vector2(46, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
+theme_override_constants/icon_max_width = 32
 icon = ExtResource("2_r20ms")
 flat = true
 icon_alignment = 1
@@ -194,6 +323,7 @@ custom_minimum_size = Vector2(46, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
+theme_override_constants/icon_max_width = 32
 icon = ExtResource("3_drk6g")
 flat = true
 icon_alignment = 1
@@ -204,6 +334,7 @@ custom_minimum_size = Vector2(46, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
+theme_override_constants/icon_max_width = 32
 icon = ExtResource("4_75442")
 flat = true
 icon_alignment = 1
@@ -214,6 +345,7 @@ custom_minimum_size = Vector2(46, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
+theme_override_constants/icon_max_width = 32
 icon = ExtResource("5_f5jhy")
 flat = true
 icon_alignment = 1
@@ -224,6 +356,7 @@ custom_minimum_size = Vector2(46, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
+theme_override_constants/icon_max_width = 32
 icon = ExtResource("3_7p6fp")
 flat = true
 icon_alignment = 1
@@ -237,7 +370,7 @@ size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_drk6g")
 
 [node name="GothicCornerBottom" type="Panel" parent="HBox/NavBar/VBox"]
-self_modulate = Color(0, 0, 0, 0.49803922)
+self_modulate = Color(0, 0, 0, 0.6666667)
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -256,3 +389,143 @@ theme_override_constants/margin_bottom = 12
 [node name="Panel" type="Panel" parent="HBox/MapList"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_aco2b")
+
+[node name="Margin" type="MarginContainer" parent="HBox/MapList/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="HBox/MapList/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="HBoxContainer" parent="HBox/MapList/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="CurrentTabIcon" type="TextureRect" parent="HBox/MapList/Panel/Margin/VBox/Title"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_r20ms")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="CurrentTabTitle" type="Label" parent="HBox/MapList/Panel/Margin/VBox/Title"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -4)
+text = "profile"
+label_settings = SubResource("LabelSettings_5681o")
+vertical_alignment = 1
+
+[node name="Content" type="Control" parent="HBox/MapList/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("9_5681o")
+
+[node name="Profile" type="Control" parent="HBox/MapList/Panel/Margin/VBox/Content"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/icon = ExtResource("2_r20ms")
+metadata/title = "profile"
+
+[node name="Label" type="Label" parent="HBox/MapList/Panel/Margin/VBox/Content/Profile"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "profile page"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="Maps" type="Control" parent="HBox/MapList/Panel/Margin/VBox/Content"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/icon = ExtResource("3_drk6g")
+metadata/title = "maps"
+
+[node name="Label" type="Label" parent="HBox/MapList/Panel/Margin/VBox/Content/Maps"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "map picker"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="Online" type="Control" parent="HBox/MapList/Panel/Margin/VBox/Content"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/icon = ExtResource("4_75442")
+metadata/title = "online"
+
+[node name="Label" type="Label" parent="HBox/MapList/Panel/Margin/VBox/Content/Online"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "online/multi menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="Settings" type="Control" parent="HBox/MapList/Panel/Margin/VBox/Content"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/icon = ExtResource("5_f5jhy")
+metadata/title = "settings"
+
+[node name="Label" type="Label" parent="HBox/MapList/Panel/Margin/VBox/Content/Settings"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "configuration page"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
