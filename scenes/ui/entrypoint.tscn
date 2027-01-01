@@ -1,4 +1,4 @@
-[gd_scene load_steps=94 format=4 uid="uid://s8wynpl8fttl"]
+[gd_scene load_steps=102 format=4 uid="uid://s8wynpl8fttl"]
 
 [ext_resource type="Script" uid="uid://bhswb4mmsihkd" path="res://scripts/ui/entrypoint.gd" id="1_5681o"]
 [ext_resource type="Texture2D" uid="uid://djbm621ei0acc" path="res://assets/textures/GothicCorner.svg" id="1_aco2b"]
@@ -730,7 +730,42 @@ corner_radius_bottom_right = 12
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5681o"]
 
+[sub_resource type="InputEventKey" id="InputEventKey_p663n"]
+device = -1
+pressed = true
+keycode = 49
+unicode = 49
+
+[sub_resource type="Shortcut" id="Shortcut_q5h33"]
+events = [SubResource("InputEventKey_p663n")]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bxvnd"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_foapj"]
+device = -1
+keycode = 50
+unicode = 50
+
+[sub_resource type="Shortcut" id="Shortcut_p663n"]
+events = [SubResource("InputEventKey_foapj")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_q5h33"]
+device = -1
+pressed = true
+keycode = 51
+unicode = 51
+
+[sub_resource type="Shortcut" id="Shortcut_phuln"]
+events = [SubResource("InputEventKey_q5h33")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_phuln"]
+device = -1
+pressed = true
+keycode = 52
+unicode = 52
+
+[sub_resource type="Shortcut" id="Shortcut_afan6"]
+events = [SubResource("InputEventKey_phuln")]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7p6fp"]
 texture = ExtResource("1_aco2b")
@@ -900,6 +935,9 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_constants/icon_max_width = 32
 theme_override_styles/focus = SubResource("StyleBoxEmpty_5681o")
+shortcut = SubResource("Shortcut_q5h33")
+shortcut_feedback = false
+shortcut_in_tooltip = false
 icon = ExtResource("2_r20ms")
 flat = true
 icon_alignment = 1
@@ -918,6 +956,9 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_constants/icon_max_width = 32
 theme_override_styles/focus = SubResource("StyleBoxEmpty_bxvnd")
+shortcut = SubResource("Shortcut_p663n")
+shortcut_feedback = false
+shortcut_in_tooltip = false
 icon = ExtResource("3_drk6g")
 flat = true
 icon_alignment = 1
@@ -932,6 +973,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_constants/icon_max_width = 32
 theme_override_styles/focus = SubResource("StyleBoxEmpty_bxvnd")
+shortcut = SubResource("Shortcut_phuln")
 icon = ExtResource("4_75442")
 flat = true
 icon_alignment = 1
@@ -946,6 +988,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_constants/icon_max_width = 32
 theme_override_styles/focus = SubResource("StyleBoxEmpty_bxvnd")
+shortcut = SubResource("Shortcut_afan6")
 icon = ExtResource("5_f5jhy")
 flat = true
 icon_alignment = 1
