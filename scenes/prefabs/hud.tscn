@@ -1,7 +1,7 @@
 [gd_scene load_steps=13 format=3 uid="uid://dahe8rudiub87"]
 
 [ext_resource type="Script" uid="uid://cwtqd0wplij0p" path="res://scripts/classes/Hud.gd" id="1_eo3kg"]
-[ext_resource type="FontFile" uid="uid://cda1luwsuw12j" path="res://assets/fonts/Comfortaa-VariableFont_wght.ttf" id="2_ijk2n"]
+[ext_resource type="FontFile" uid="uid://cxwsi8k355rny" path="res://assets/fonts/comfortaa.ttf" id="2_ijk2n"]
 [ext_resource type="PackedScene" uid="uid://c5yg6n3ojies5" path="res://scenes/prefabs/vfx_helper.tscn" id="3_f20qw"]
 [ext_resource type="PackedScene" uid="uid://2em1uc55t7wo" path="res://scenes/prefabs/vfx_manager.tscn" id="4_jxby8"]
 
