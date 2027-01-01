@@ -1,14 +1,15 @@
-[gd_scene load_steps=35 format=3 uid="uid://s8wynpl8fttl"]
+[gd_scene load_steps=41 format=3 uid="uid://s8wynpl8fttl"]
 
-[ext_resource type="Shader" uid="uid://bpl6eo4lyst36" path="res://scenes/ui/entrypoint.gdshader" id="1_75442"]
+[ext_resource type="Shader" path="res://scenes/ui/entrypoint.gdshader" id="1_75442"]
 [ext_resource type="Texture2D" uid="uid://djbm621ei0acc" path="res://assets/textures/GothicCorner.svg" id="1_aco2b"]
+[ext_resource type="Shader" uid="uid://crgvy46bcapxf" path="res://scenes/ui/entrypoint2.gdshader" id="2_bxvnd"]
 [ext_resource type="Texture2D" uid="uid://cocpgtns8o462" path="res://assets/icons/user.svg" id="2_r20ms"]
 [ext_resource type="Texture2D" uid="uid://dku01edte1v1u" path="res://assets/icons/exit.svg" id="3_7p6fp"]
 [ext_resource type="Texture2D" uid="uid://8yy2gj46vb7q" path="res://assets/icons/files.svg" id="3_drk6g"]
 [ext_resource type="Texture2D" uid="uid://cqxnimwjun42c" path="res://assets/icons/globe.svg" id="4_75442"]
 [ext_resource type="Texture2D" uid="uid://cbbnv7s83jcyd" path="res://assets/icons/gear.svg" id="5_f5jhy"]
 [ext_resource type="FontFile" uid="uid://bl6ntkyrnkk6b" path="res://assets/fonts/generic-bold.ttf" id="8_f5jhy"]
-[ext_resource type="Script" uid="uid://b12t26vd8u3s0" path="res://scripts/ui/tab_switcher.gd" id="9_5681o"]
+[ext_resource type="Script" path="res://scripts/ui/tab_switcher.gd" id="9_5681o"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_f5jhy"]
 noise_type = 3
@@ -136,6 +137,36 @@ particles_anim_loop = false
 [sub_resource type="QuadMesh" id="QuadMesh_75442"]
 material = SubResource("StandardMaterial3D_drk6g")
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_bxvnd"]
+seed = 5
+frequency = 0.03
+fractal_type = 0
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_4nhff"]
+width = 128
+height = 128
+depth = 128
+noise = SubResource("FastNoiseLite_bxvnd")
+seamless = true
+seamless_blend_skirt = 0.2
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0loec"]
+frequency = 0.02
+fractal_type = 0
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_w132a"]
+width = 128
+height = 128
+depth = 128
+noise = SubResource("FastNoiseLite_0loec")
+seamless = true
+seamless_blend_skirt = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4nhff"]
+shader = ExtResource("2_bxvnd")
+shader_parameter/noise = SubResource("NoiseTexture3D_w132a")
+shader_parameter/color_noise = SubResource("NoiseTexture3D_4nhff")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r20ms"]
 texture = ExtResource("1_aco2b")
 
@@ -190,6 +221,7 @@ grow_vertical = 2
 color = Color(0.08799999, 0.063999996, 0.16, 1)
 
 [node name="World" type="SubViewportContainer" parent="Background"]
+visible = false
 material = SubResource("ShaderMaterial_bxvnd")
 layout_mode = 1
 anchors_preset = 15
@@ -207,7 +239,7 @@ handle_input_locally = false
 use_hdr_2d = true
 gui_disable_input = true
 size = Vector2i(1280, 720)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="World" type="Node3D" parent="Background/World/Viewport"]
 
@@ -251,6 +283,15 @@ preprocess = 4.0
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_7p6fp")
 draw_pass_1 = SubResource("QuadMesh_75442")
+
+[node name="ColorRect" type="ColorRect" parent="Background"]
+material = SubResource("ShaderMaterial_4nhff")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="HBox" type="HBoxContainer" parent="."]
 layout_mode = 1
