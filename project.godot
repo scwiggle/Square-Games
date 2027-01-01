@@ -17,7 +17,7 @@ general/updates_per_second=1
 
 config/name="SSCS"
 config/version="0.1"
-run/main_scene="uid://dxie0udrkwq8l"
+run/main_scene="uid://s8wynpl8fttl"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="SSCS"
 config/auto_accept_quit=false
@@ -53,6 +53,7 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/size/mode=3
 window/stretch/aspect="ignore"
+window/stretch/scale=1.5
 window/vsync/vsync_mode=0
 
 [dotnet]
