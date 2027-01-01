@@ -1,85 +1,14 @@
-[gd_scene load_steps=41 format=3 uid="uid://s8wynpl8fttl"]
+[gd_scene load_steps=33 format=3 uid="uid://s8wynpl8fttl"]
 
-[ext_resource type="Shader" path="res://scenes/ui/entrypoint.gdshader" id="1_75442"]
+[ext_resource type="Script" uid="uid://bhswb4mmsihkd" path="res://scripts/ui/entrypoint.gd" id="1_5681o"]
 [ext_resource type="Texture2D" uid="uid://djbm621ei0acc" path="res://assets/textures/GothicCorner.svg" id="1_aco2b"]
-[ext_resource type="Shader" uid="uid://crgvy46bcapxf" path="res://scenes/ui/entrypoint2.gdshader" id="2_bxvnd"]
 [ext_resource type="Texture2D" uid="uid://cocpgtns8o462" path="res://assets/icons/user.svg" id="2_r20ms"]
 [ext_resource type="Texture2D" uid="uid://dku01edte1v1u" path="res://assets/icons/exit.svg" id="3_7p6fp"]
 [ext_resource type="Texture2D" uid="uid://8yy2gj46vb7q" path="res://assets/icons/files.svg" id="3_drk6g"]
 [ext_resource type="Texture2D" uid="uid://cqxnimwjun42c" path="res://assets/icons/globe.svg" id="4_75442"]
 [ext_resource type="Texture2D" uid="uid://cbbnv7s83jcyd" path="res://assets/icons/gear.svg" id="5_f5jhy"]
 [ext_resource type="FontFile" uid="uid://bl6ntkyrnkk6b" path="res://assets/fonts/generic-bold.ttf" id="8_f5jhy"]
-[ext_resource type="Script" path="res://scripts/ui/tab_switcher.gd" id="9_5681o"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_f5jhy"]
-noise_type = 3
-frequency = 0.005
-fractal_type = 3
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5681o"]
-noise = SubResource("FastNoiseLite_f5jhy")
-seamless = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bxvnd"]
-shader = ExtResource("1_75442")
-shader_parameter/flowMap = SubResource("NoiseTexture2D_5681o")
-shader_parameter/strength = 0.1
-shader_parameter/speed = 0.0
-shader_parameter/frames = 1
-
-[sub_resource type="Curve" id="Curve_drk6g"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_75442"]
-curve = SubResource("Curve_drk6g")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_drk6g"]
-emission_shape_offset = Vector3(0, 0, -12)
-emission_shape_scale = Vector3(12, 12, 12)
-emission_shape = 3
-emission_box_extents = Vector3(1, 1, 1)
-direction = Vector3(0, 0, 1)
-spread = 0.0
-initial_velocity_min = 2.0
-initial_velocity_max = 4.0
-gravity = Vector3(0, 0, 0)
-scale_min = 12.0
-scale_max = 24.0
-color = Color(0.62666667, 0.6, 1, 0.33333334)
-alpha_curve = SubResource("CurveTexture_75442")
-hue_variation_min = -0.050000023
-hue_variation_max = 0.049999975
-
-[sub_resource type="Gradient" id="Gradient_75442"]
-offsets = PackedFloat32Array(0.5555556, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-metadata/_snap_enabled = true
-metadata/_snap_count = 9
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_f5jhy"]
-gradient = SubResource("Gradient_75442")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
-metadata/_snap_enabled = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5681o"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_texture = SubResource("GradientTexture2D_f5jhy")
-billboard_mode = 3
-billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
-distance_fade_mode = 1
-distance_fade_max_distance = 6.0
-
-[sub_resource type="QuadMesh" id="QuadMesh_bxvnd"]
-material = SubResource("StandardMaterial3D_5681o")
+[ext_resource type="Script" uid="uid://b12t26vd8u3s0" path="res://scripts/ui/tab_switcher.gd" id="9_5681o"]
 
 [sub_resource type="Curve" id="Curve_aco2b"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -137,35 +66,97 @@ particles_anim_loop = false
 [sub_resource type="QuadMesh" id="QuadMesh_75442"]
 material = SubResource("StandardMaterial3D_drk6g")
 
+[sub_resource type="Shader" id="Shader_f5jhy"]
+code = "shader_type canvas_item;
+
+uniform sampler3D noise: repeat_enable;
+uniform sampler3D color_noise: repeat_enable;
+uniform float rate = 0.1;
+
+const int slices = 12;
+const float slice_range = 2.0;
+
+const float slice_step = slice_range / float(slices);
+
+const vec3 colors[] = {
+	vec3(0, 255, 255.0) / 255.0,
+	vec3(255.0, 0, 255.0) / 255.0,
+	vec3(0, 0, 255.0) / 255.0
+};
+
+void fragment() {
+	vec3 out_color = vec3(0, 0, 0);
+	float out_alpha = 0.0;
+	
+	vec2 ray = (UV - 0.5) * vec2(REGION_RECT.w / REGION_RECT.z, 1.0) / 1.5;
+	
+	float offset = TIME * rate;
+	float step_length = length(ray) * slice_step;
+	
+	for (int i = 0; i < slices; i++) {
+		float dist = (float(i) * slice_step);
+		
+		vec3 sample_position = vec3(ray * dist, offset + dist);
+		
+		float texture_density = texture(noise, sample_position).r;
+		
+		float alpha_here = 1.0 - exp(-smoothstep(0.4, 0.7, texture_density) * slice_step * 0.7);
+		
+		float color_total = 0.0;
+		vec3 color_here = vec3(0.0);
+		
+		for (int i2 = 0; i2 < 3; i2++) {
+			float weight = exp(texture(color_noise, sample_position + float(i2) * vec3(17.3, 31.7, 47.1) / 128.0).r * 5.0);
+			color_here += weight * colors[i2];
+			color_total += weight;
+		}
+		color_here /= color_total;
+		
+		out_color += (1.0 - out_alpha) * alpha_here * color_here;
+		out_alpha += (1.0 - out_alpha) * alpha_here;
+	}
+	
+	
+	COLOR = vec4(out_color, out_alpha);
+	
+	// Called for every pixel the material is visible on.
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_bxvnd"]
 seed = 5
-frequency = 0.03
+frequency = 0.06
 fractal_type = 0
 
 [sub_resource type="NoiseTexture3D" id="NoiseTexture3D_4nhff"]
-width = 128
-height = 128
-depth = 128
 noise = SubResource("FastNoiseLite_bxvnd")
 seamless = true
 seamless_blend_skirt = 0.2
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_0loec"]
-frequency = 0.02
+frequency = 0.04
 fractal_type = 0
 
 [sub_resource type="NoiseTexture3D" id="NoiseTexture3D_w132a"]
-width = 128
-height = 128
-depth = 128
 noise = SubResource("FastNoiseLite_0loec")
 seamless = true
 seamless_blend_skirt = 0.2
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4nhff"]
-shader = ExtResource("2_bxvnd")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5681o"]
+shader = SubResource("Shader_f5jhy")
 shader_parameter/noise = SubResource("NoiseTexture3D_w132a")
 shader_parameter/color_noise = SubResource("NoiseTexture3D_4nhff")
+shader_parameter/rate = 0.1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drk6g"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r20ms"]
 texture = ExtResource("1_aco2b")
@@ -175,10 +166,9 @@ bg_color = Color(1, 1, 1, 1)
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drk6g"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 2
-corner_radius_bottom_left = 2
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5681o"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bxvnd"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7p6fp"]
 texture = ExtResource("1_aco2b")
@@ -202,6 +192,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_5681o")
 
 [node name="Background" type="Control" parent="."]
 layout_mode = 1
@@ -220,48 +211,14 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.08799999, 0.063999996, 0.16, 1)
 
-[node name="World" type="SubViewportContainer" parent="Background"]
-visible = false
-material = SubResource("ShaderMaterial_bxvnd")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 1240.0
-offset_bottom = 680.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Viewport" type="SubViewport" parent="Background/World"]
-own_world_3d = true
-transparent_bg = true
-handle_input_locally = false
-use_hdr_2d = true
-gui_disable_input = true
-size = Vector2i(1280, 720)
-render_target_update_mode = 0
-
-[node name="World" type="Node3D" parent="Background/World/Viewport"]
-
-[node name="Camera" type="Camera3D" parent="Background/World/Viewport/World"]
-
-[node name="Fog" type="GPUParticles3D" parent="Background/World/Viewport/World"]
-amount = 64
-lifetime = 4.0
-preprocess = 4.0
-fixed_fps = 60
-process_material = SubResource("ParticleProcessMaterial_drk6g")
-draw_pass_1 = SubResource("QuadMesh_bxvnd")
-
 [node name="Stars" type="SubViewportContainer" parent="Background"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 1240.0
-offset_bottom = 680.0
 grow_horizontal = 2
 grow_vertical = 2
+stretch = true
 
 [node name="Viewport" type="SubViewport" parent="Background/Stars"]
 own_world_3d = true
@@ -284,14 +241,27 @@ fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_7p6fp")
 draw_pass_1 = SubResource("QuadMesh_75442")
 
-[node name="ColorRect" type="ColorRect" parent="Background"]
-material = SubResource("ShaderMaterial_4nhff")
+[node name="Shader" type="ColorRect" parent="Background"]
+material = SubResource("ShaderMaterial_5681o")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="TabIndicator" type="Panel" parent="."]
+unique_name_in_owner = true
+top_level = true
+custom_minimum_size = Vector2(2, 46)
+layout_mode = 0
+offset_left = 54.0
+offset_top = 76.0
+offset_right = 56.0
+offset_bottom = 122.00024
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_drk6g")
 
 [node name="HBox" type="HBoxContainer" parent="."]
 layout_mode = 1
@@ -303,6 +273,7 @@ grow_vertical = 2
 theme_override_constants/separation = 0
 
 [node name="NavBar" type="Control" parent="HBox"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 size_flags_horizontal = 2
@@ -344,16 +315,19 @@ grow_vertical = 2
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Account" type="Button" parent="HBox/NavBar/VBox/Panel/Margin"]
+[node name="Profile" type="Button" parent="HBox/NavBar/VBox/Panel/Margin"]
 custom_minimum_size = Vector2(46, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_constants/icon_max_width = 32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5681o")
 icon = ExtResource("2_r20ms")
 flat = true
 icon_alignment = 1
 expand_icon = true
+metadata/is_tab_button = true
+metadata/tab_id = 0
 
 [node name="Tabs" type="VBoxContainer" parent="HBox/NavBar/VBox/Panel/Margin"]
 layout_mode = 2
@@ -365,10 +339,13 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_constants/icon_max_width = 32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bxvnd")
 icon = ExtResource("3_drk6g")
 flat = true
 icon_alignment = 1
 expand_icon = true
+metadata/is_tab_button = true
+metadata/tab_id = 1
 
 [node name="Online" type="Button" parent="HBox/NavBar/VBox/Panel/Margin/Tabs"]
 custom_minimum_size = Vector2(46, 46)
@@ -376,10 +353,13 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_constants/icon_max_width = 32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bxvnd")
 icon = ExtResource("4_75442")
 flat = true
 icon_alignment = 1
 expand_icon = true
+metadata/is_tab_button = true
+metadata/tab_id = 2
 
 [node name="Settings" type="Button" parent="HBox/NavBar/VBox/Panel/Margin/Tabs"]
 custom_minimum_size = Vector2(46, 46)
@@ -387,10 +367,13 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_constants/icon_max_width = 32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bxvnd")
 icon = ExtResource("5_f5jhy")
 flat = true
 icon_alignment = 1
 expand_icon = true
+metadata/is_tab_button = true
+metadata/tab_id = 3
 
 [node name="Exit" type="Button" parent="HBox/NavBar/VBox/Panel/Margin"]
 custom_minimum_size = Vector2(46, 46)
@@ -398,17 +381,11 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_override_constants/icon_max_width = 32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bxvnd")
 icon = ExtResource("3_7p6fp")
 flat = true
 icon_alignment = 1
 expand_icon = true
-
-[node name="TabIndicator" type="Panel" parent="HBox/NavBar/VBox/Panel/Margin"]
-custom_minimum_size = Vector2(2, 46)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_drk6g")
 
 [node name="GothicCornerBottom" type="Panel" parent="HBox/NavBar/VBox"]
 self_modulate = Color(0, 0, 0, 0.6666667)
@@ -419,7 +396,7 @@ offset_transform_enabled = true
 offset_transform_scale = Vector2(1, -1)
 theme_override_styles/panel = SubResource("StyleBoxTexture_7p6fp")
 
-[node name="MapList" type="MarginContainer" parent="HBox"]
+[node name="ContentArea" type="MarginContainer" parent="HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 12
@@ -427,11 +404,12 @@ theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="Panel" type="Panel" parent="HBox/MapList"]
+[node name="Panel" type="Panel" parent="HBox/ContentArea"]
+clip_contents = true
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_aco2b")
 
-[node name="Margin" type="MarginContainer" parent="HBox/MapList/Panel"]
+[node name="Margin" type="MarginContainer" parent="HBox/ContentArea/Panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -443,19 +421,19 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="HBox/MapList/Panel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="HBox/ContentArea/Panel/Margin"]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="Title" type="HBoxContainer" parent="HBox/MapList/Panel/Margin/VBox"]
+[node name="Title" type="HBoxContainer" parent="HBox/ContentArea/Panel/Margin/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.05
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="CurrentTabIcon" type="TextureRect" parent="HBox/MapList/Panel/Margin/VBox/Title"]
+[node name="CurrentTabIcon" type="TextureRect" parent="HBox/ContentArea/Panel/Margin/VBox/Title"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
@@ -465,7 +443,7 @@ texture = ExtResource("2_r20ms")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="CurrentTabTitle" type="Label" parent="HBox/MapList/Panel/Margin/VBox/Title"]
+[node name="CurrentTabTitle" type="Label" parent="HBox/ContentArea/Panel/Margin/VBox/Title"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -475,22 +453,25 @@ text = "profile"
 label_settings = SubResource("LabelSettings_5681o")
 vertical_alignment = 1
 
-[node name="Content" type="Control" parent="HBox/MapList/Panel/Margin/VBox"]
+[node name="Content" type="Control" parent="HBox/ContentArea/Panel/Margin/VBox"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("9_5681o")
 
-[node name="Profile" type="Control" parent="HBox/MapList/Panel/Margin/VBox/Content"]
+[node name="Profile" type="Control" parent="HBox/ContentArea/Panel/Margin/VBox/Content"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
 metadata/icon = ExtResource("2_r20ms")
 metadata/title = "profile"
+metadata/button = NodePath("../../../../../../NavBar/VBox/Panel/Margin/Profile")
 
-[node name="Label" type="Label" parent="HBox/MapList/Panel/Margin/VBox/Content/Profile"]
+[node name="Label" type="Label" parent="HBox/ContentArea/Panel/Margin/VBox/Content/Profile"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -502,7 +483,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
 
-[node name="Maps" type="Control" parent="HBox/MapList/Panel/Margin/VBox/Content"]
+[node name="Maps" type="Control" parent="HBox/ContentArea/Panel/Margin/VBox/Content"]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -510,10 +491,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
 metadata/icon = ExtResource("3_drk6g")
 metadata/title = "maps"
+metadata/button = NodePath("../../../../../../NavBar/VBox/Panel/Margin/Tabs/Maps")
 
-[node name="Label" type="Label" parent="HBox/MapList/Panel/Margin/VBox/Content/Maps"]
+[node name="Label" type="Label" parent="HBox/ContentArea/Panel/Margin/VBox/Content/Maps"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -525,7 +508,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
 
-[node name="Online" type="Control" parent="HBox/MapList/Panel/Margin/VBox/Content"]
+[node name="Online" type="Control" parent="HBox/ContentArea/Panel/Margin/VBox/Content"]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -533,10 +516,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
 metadata/icon = ExtResource("4_75442")
 metadata/title = "online"
+metadata/button = NodePath("../../../../../../NavBar/VBox/Panel/Margin/Tabs/Online")
 
-[node name="Label" type="Label" parent="HBox/MapList/Panel/Margin/VBox/Content/Online"]
+[node name="Label" type="Label" parent="HBox/ContentArea/Panel/Margin/VBox/Content/Online"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -548,7 +533,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
 
-[node name="Settings" type="Control" parent="HBox/MapList/Panel/Margin/VBox/Content"]
+[node name="Settings" type="Control" parent="HBox/ContentArea/Panel/Margin/VBox/Content"]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -556,10 +541,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
 metadata/icon = ExtResource("5_f5jhy")
 metadata/title = "settings"
+metadata/button = NodePath("../../../../../../NavBar/VBox/Panel/Margin/Tabs/Settings")
 
-[node name="Label" type="Label" parent="HBox/MapList/Panel/Margin/VBox/Content/Settings"]
+[node name="Label" type="Label" parent="HBox/ContentArea/Panel/Margin/VBox/Content/Settings"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
