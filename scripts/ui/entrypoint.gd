@@ -9,3 +9,6 @@ func _ready() -> void:
 		button.button_down.connect(
 			set_current_tab.bind(button.get_meta(&"tab_id", 0))
 		)
+		button.pressed.connect(
+			set_current_tab.bind(button.get_meta(&"tab_id", 0))
+		)
