@@ -76,6 +76,8 @@ class Settings:
 	var note_scale: float = 1
 
 	var sound_space_accurate_camera: bool = false
+	
+	var path_to_menu: StringName = "res://scenes/ui/entrypoint.tscn"
 
 class Modifiers:
 	var hit_time: float = 55.0
