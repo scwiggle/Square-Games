@@ -66,7 +66,6 @@ func _notification(what: int) -> void:
 		is_accepting_input = self.visible
 
 func _input(event:InputEvent) -> void:
-	print("yess")
 	if not is_accepting_input:
 		return
 	if event.is_pressed():

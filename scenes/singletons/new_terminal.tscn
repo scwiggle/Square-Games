@@ -1,30 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://bt6ffaggxdng6"]
+[gd_scene load_steps=3 format=3 uid="uid://bt6ffaggxdng6"]
 
-[ext_resource type="Shader" uid="uid://c46ldkdwghaj" path="res://assets/shaders/terminal.gdshader" id="1_3msla"]
 [ext_resource type="Script" uid="uid://dchkkmdbcvv7c" path="res://scripts/singletons/NewTerminal.gd" id="1_d1vgd"]
-[ext_resource type="Shader" uid="uid://diqgvkyp0v8rm" path="res://assets/shaders/blur_horizontal.gdshader" id="3_31kv5"]
-[ext_resource type="Shader" uid="uid://cbxktt0naliy6" path="res://assets/shaders/blur_vertical.gdshader" id="4_jdn8h"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_d1vgd"]
-shader = ExtResource("1_3msla")
-shader_parameter/color_1 = Vector4(1, 0, 1, 1)
-shader_parameter/color_2 = Vector4(0, 1, 1, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jdn8h"]
-shader = ExtResource("3_31kv5")
-shader_parameter/blur_scale = 32.0
-shader_parameter/variance = 0.05
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_x802j"]
-shader = ExtResource("4_jdn8h")
-shader_parameter/blur_scale = 32.0
-shader_parameter/variance = 0.05
-shader_parameter/brightness = 0.66
-shader_parameter/contrast = 3.0
-shader_parameter/contrast_from = 0.1
+[ext_resource type="FontFile" uid="uid://dyqp645lkclyw" path="res://assets/fonts/monospace.ttf" id="2_d1vgd"]
 
 [node name="NewTerminal" type="Control"]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,7 +13,6 @@ grow_vertical = 2
 script = ExtResource("1_d1vgd")
 
 [node name="Background" type="ColorRect" parent="."]
-material = SubResource("ShaderMaterial_d1vgd")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,37 +20,40 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 rotation = -0.002558097
-color = Color(0.144, 0.16, 0.15866667, 1)
+color = Color(0, 0, 0, 1)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
-visible = false
-
-[node name="blur_horizontal" type="ColorRect" parent="CanvasLayer"]
-material = SubResource("ShaderMaterial_jdn8h")
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
 
-[node name="CanvasLayer2" type="CanvasLayer" parent="CanvasLayer"]
-layer = 2
-visible = false
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/CanvasLayer2"]
-z_index = 5
-offset_left = 78.0
-offset_top = 116.0
-offset_right = 167.0
-offset_bottom = 139.0
-text = "Hello Nigga"
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
 
-[node name="blur_vertical" type="ColorRect" parent="CanvasLayer/CanvasLayer2"]
-material = SubResource("ShaderMaterial_x802j")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("2_d1vgd")
+bbcode_enabled = true
+text = "Hello
+Habibi Hamood"
+vertical_alignment = 2
+
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_d1vgd")
+text = "yo wgat the didi"
