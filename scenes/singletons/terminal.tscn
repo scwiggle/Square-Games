@@ -16,6 +16,7 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="Terminal" type="Control"]
+visible = false
 z_index = 2
 layout_mode = 3
 anchors_preset = 15

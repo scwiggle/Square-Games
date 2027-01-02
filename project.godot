@@ -36,10 +36,11 @@ driver/output_latency=5
 [autoload]
 
 SSCS="*res://scripts/singletons/SSCS.gd"
-Terminal="*res://scenes/singletons/terminal.tscn"
+TerminalOld="res://scenes/singletons/terminal.tscn"
 CommandLoader="*res://scripts/singletons/CommandLoader.gd"
 AudioManager="*res://scripts/singletons/AudioManager.gd"
 NewSteamHandler="*res://scripts/singletons/NewSteamHandler.gd"
+Terminal="*res://scenes/singletons/new_terminal.tscn"
 
 [debug]
 
@@ -168,6 +169,11 @@ create_settings={
 create_map_select={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":true,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":71,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+open_terminal={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":96,"key_label":0,"unicode":96,"location":0,"echo":false,"script":null)
 ]
 }
 

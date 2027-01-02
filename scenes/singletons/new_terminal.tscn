@@ -1,9 +1,35 @@
-[gd_scene load_steps=3 format=3 uid="uid://bt6ffaggxdng6"]
+[gd_scene load_steps=5 format=3 uid="uid://bt6ffaggxdng6"]
 
 [ext_resource type="Script" uid="uid://dchkkmdbcvv7c" path="res://scripts/singletons/NewTerminal.gd" id="1_d1vgd"]
 [ext_resource type="FontFile" uid="uid://dyqp645lkclyw" path="res://assets/fonts/monospace.ttf" id="2_d1vgd"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d1vgd"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_31kv5"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
 [node name="NewTerminal" type="Control"]
+z_index = 1000
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +45,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-rotation = -0.002558097
 color = Color(0, 0, 0, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
@@ -50,13 +75,12 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_fonts/normal_font = ExtResource("2_d1vgd")
 bbcode_enabled = true
-text = "Hello
-Habibi Hamood"
 vertical_alignment = 2
 
 [node name="InputFieldPanel" type="Panel" parent="VBoxContainer"]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d1vgd")
 
 [node name="Margins" type="MarginContainer" parent="VBoxContainer/InputFieldPanel"]
 layout_mode = 1
@@ -72,5 +96,6 @@ theme_override_constants/margin_right = 4
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_d1vgd")
-text = "yo wgat the didi"
+theme_override_styles/focus = SubResource("StyleBoxFlat_31kv5")
+keep_editing_on_text_submit = true
 flat = true
